@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tax Calculator Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <svg width="70" height="70" viewBox="0 0 70 70">
+                        <circle cx="35" cy="35" r="29" fill="none" stroke="white" stroke-width="3" />
+                        <text x="35" y="42" font-size="24" fill="white" text-anchor="middle"
+                            font-weight="bold">LKR</text>
+                    </svg>
+                </div>
+                <div class="header-text">
+                    <h1>Tax Calculator</h1>
+                    <p>Professional Tax & Leasing Calculation Suite</p>
+                </div>
+                
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn active" onclick="showSection('withholding')" data-icon="📋">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Withholding Tax</span>
+            </button>
+            <button class="nav-btn" onclick="showSection('payable')" data-icon="💰">
+                <span class="nav-icon">💰</span>
+                <span class="nav-text">Payable Tax</span>
+            </button>
+            <button class="nav-btn" onclick="showSection('income')" data-icon="📊">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Income Tax</span>
+            </button>
+            <button class="nav-btn" onclick="showSection('sscl')" data-icon="🧾">
+                <span class="nav-icon">🧾</span>
+                <span class="nav-text">SSCL Tax</span>
+            </button>
+            <button class="nav-btn" onclick="showSection('leasing')" data-icon="🏦">
+                <span class="nav-icon">🏦</span>
+                <span class="nav-text">Leasing</span>
+            </button>
+        </div>
+
+        <div class="content">
+            <!-- Withholding Tax Section -->
+            <div id="withholding" class="calculator-section active">
+                <div class="section-header">
+                    <h2>Withholding Tax Calculator</h2>
+                    <p class="section-description">Calculate taxes on rent, bank interest, and dividends</p>
+                </div>
+
+                <div class="card">
+                    <div class="form-group">
+                        <label>Select Tax Type:</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="taxType" value="rent" checked>
+                                <div class="radio-content">
+                                    <div class="radio-icon">🏠</div>
+                                    <div class="radio-details">
+                                        <span class="radio-title">Rent Tax</span>
+                                        <span class="radio-subtitle">10% for amounts above Rs. 100,000</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="taxType" value="bank">
+                                <div class="radio-content">
+                                    <div class="radio-icon">🏧</div>
+                                    <div class="radio-details">
+                                        <span class="radio-title">Bank Interest Tax</span>
+                                        <span class="radio-subtitle">5% on all amounts</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="taxType" value="dividend">
+                                <div class="radio-content">
+                                    <div class="radio-icon">📈</div>
+                                    <div class="radio-details">
+                                        <span class="radio-title">Dividend Tax</span>
+                                        <span class="radio-subtitle">14% for amounts above Rs. 100,000</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Enter Amount (Rs.):</label>
+                        <div class="input-wrapper">
+                            <span class="input-prefix">Rs.</span>
+                            <input type="number" id="withholdingAmount" placeholder="0.00" min="0" step="0.01">
+                        </div>
+                        <div class="error-message" id="withholdingError"></div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="calculateWithholding()">
+                            <span>Calculate Tax</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10h12m-6-6l6 6-6 6" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearWithholding()">Clear</button>
+                    </div>
+                </div>
+
+                <div class="result-card" id="withholdingResult"></div>
+            </div>
+
+            <!-- Payable Tax Section -->
+            <div id="payable" class="calculator-section">
+                <div class="section-header">
+                    <h2>Payable Tax Calculator</h2>
+                    <p class="section-description">Calculate monthly salary tax with progressive brackets</p>
+                </div>
+
+                <div class="card">
+                    <div class="info-box">
+                        <div class="info-icon">ℹ️</div>
+                        <div class="info-text">
+                            <strong>Progressive Tax System</strong><br>
+                            Tax rates range from 0% to 36% based on salary brackets
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Enter Monthly Salary (Rs.):</label>
+                        <div class="input-wrapper">
+                            <span class="input-prefix">Rs.</span>
+                            <input type="number" id="monthlySalary" placeholder="0.00" min="0" step="0.01">
+                        </div>
+                        <div class="error-message" id="payableError"></div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="calculatePayable()">
+                            <span>Calculate Tax</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10h12m-6-6l6 6-6 6" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearPayable()">Clear</button>
+                    </div>
+                </div>
+
+                <div class="result-card" id="payableResult"></div>
+            </div>
+
+            <!-- Income Tax Section -->
+            <div id="income" class="calculator-section">
+                <div class="section-header">
+                    <h2>Income Tax Calculator</h2>
+                    <p class="section-description">Calculate annual income tax with detailed breakdown</p>
+                </div>
+
+                <div class="card">
+                    <div class="info-box">
+                        <div class="info-icon">ℹ️</div>
+                        <div class="info-text">
+                            <strong>Annual Tax Slabs</strong><br>
+                            Progressive rates from 0% to 36% on annual income
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Enter Annual Income (Rs.):</label>
+                        <div class="input-wrapper">
+                            <span class="input-prefix">Rs.</span>
+                            <input type="number" id="annualIncome" placeholder="0.00" min="0" step="0.01">
+                        </div>
+                        <div class="error-message" id="incomeError"></div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="calculateIncome()">
+                            <span>Calculate Tax</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10h12m-6-6l6 6-6 6" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearIncome()">Clear</button>
+                    </div>
+                </div>
+
+                <div class="result-card" id="incomeResult"></div>
+            </div>
+
+            <!-- SSCL Tax Section -->
+            <div id="sscl" class="calculator-section">
+                <div class="section-header">
+                    <h2>SSCL Tax Calculator</h2>
+                    <p class="section-description">Calculate Sale Tax and VAT on goods and services</p>
+                </div>
+
+                <div class="card">
+                    <div class="info-box">
+                        <div class="info-icon">ℹ️</div>
+                        <div class="info-text">
+                            <strong>SSCL Components</strong><br>
+                            Sale Tax (2.5%) + VAT (15%) applied progressively
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Enter Value (Rs.):</label>
+                        <div class="input-wrapper">
+                            <span class="input-prefix">Rs.</span>
+                            <input type="number" id="ssclValue" placeholder="0.00" min="0" step="0.01">
+                        </div>
+                        <div class="error-message" id="ssclError"></div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="calculateSSCL()">
+                            <span>Calculate Tax</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10h12m-6-6l6 6-6 6" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearSSCL()">Clear</button>
+                    </div>
+                </div>
+
+                <div class="result-card" id="ssclResult"></div>
+            </div>
+
+            <!-- Leasing Section -->
+            <div id="leasing" class="calculator-section">
+                <div class="section-header">
+                    <h2>Leasing Calculator</h2>
+                    <p class="section-description">Calculate EMI, compare plans, and find maximum loan amount</p>
+                </div>
+
+                <div class="card">
+                    <div class="form-group">
+                        <label>Select Calculation Type:</label>
+                        <select id="leasingType" onchange="toggleLeasingInputs()" class="select-input">
+                            <option value="emi">Calculate Monthly Installment (EMI)</option>
+                            <option value="reverse">Calculate Maximum Loan Amount</option>
+                            <option value="compare">Compare Plans (3, 4, 5 years)</option>
+                        </select>
+                    </div>
+
+                    <div id="emiInputs">
+                        <div class="form-group">
+                            <label>Loan Amount (Rs.):</label>
+                            <div class="input-wrapper">
+                                <span class="input-prefix">Rs.</span>
+                                <input type="number" id="loanAmount" placeholder="0.00" min="0" step="0.01">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Annual Interest Rate (%):</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="interestRate" placeholder="0.00" min="0" step="0.01">
+                                <span class="input-suffix">%</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Loan Period (Years):</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="loanYears" placeholder="Max 5 years" min="1" max="5" step="1">
+                                <span class="input-suffix">Years</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="reverseInputs" style="display: none;">
+                        <div class="form-group">
+                            <label>Monthly Payment You Can Afford (Rs.):</label>
+                            <div class="input-wrapper">
+                                <span class="input-prefix">Rs.</span>
+                                <input type="number" id="monthlyPayment" placeholder="0.00" min="0" step="0.01">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Annual Interest Rate (%):</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="reverseInterestRate" placeholder="0.00" min="0" step="0.01">
+                                <span class="input-suffix">%</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Loan Period (Years):</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="reverseYears" placeholder="Max 5 years" min="1" max="5"
+                                    step="1">
+                                <span class="input-suffix">Years</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="compareInputs" style="display: none;">
+                        <div class="form-group">
+                            <label>Loan Amount (Rs.):</label>
+                            <div class="input-wrapper">
+                                <span class="input-prefix">Rs.</span>
+                                <input type="number" id="compareLoanAmount" placeholder="0.00" min="0" step="0.01">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Annual Interest Rate (%):</label>
+                            <div class="input-wrapper">
+                                <input type="number" id="compareInterestRate" placeholder="0.00" min="0" step="0.01">
+                                <span class="input-suffix">%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="error-message" id="leasingError"></div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="calculateLeasing()">
+                            <span>Calculate</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10h12m-6-6l6 6-6 6" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearLeasing()">Clear</button>
+                    </div>
+                </div>
+
+                <div class="result-card" id="leasingResult"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© Tax Calculator | PR25119111 Manesh Edirisinghe</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
