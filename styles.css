@@ -1,19 +1,23 @@
 :root {
-    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+ 
+    --primary-gradient: linear-gradient(135deg, #0c182f 0%, #224279a9 100%);
+    --secondary-gradient: linear-gradient(135deg, #5ee7df 0%, #b490ca 100%);
     --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-    --primary-color: #667eea;
-    --secondary-color: #764ba2;
-    --success-color: #10b981;
-    --danger-color: #ef4444;
-    --warning-color: #f59e0b;
-    --dark-color: #1f2937;
-    --light-color: #f9fafb;
-    --border-color: #e5e7eb;
-    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+    --primary-color: #2a5298;       
+    --secondary-color: #5ee7df;     
+    --success-color: #00b894;       
+    --danger-color: #e63946;        
+    --warning-color: #f4a261;       
+    --dark-color: #1c1f2a;          
+    --light-color: #f8fafc;         
+    --border-color: #e2e8f0;        
+
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
     --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
     --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
