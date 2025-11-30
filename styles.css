@@ -164,12 +164,8 @@ body {
     z-index: 0;
 }
 
-.nav-btn:hover::before {
-    left: 0;
-}
-
 .nav-btn:hover {
-    color: white;
+    color: rgb(55, 165, 250);
     border-color: var(--primary-color);
     transform: translateY(-3px);
     box-shadow: var(--shadow-lg);
